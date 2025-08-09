@@ -1,8 +1,9 @@
 import 'package:image/image.dart' as imglib;
 import 'package:camera/camera.dart';
 
-imglib.Image? convertToImage(CameraImage image) {
+imglib.Image convertToImage(CameraImage image) {
   try {
+    print('image.format.group=>${image.format.group}');
     if (image.format.group == ImageFormatGroup.yuv420) {
       return _convertYUV420(image);
     } else if (image.format.group == ImageFormatGroup.bgra8888) {
@@ -10,9 +11,9 @@ imglib.Image? convertToImage(CameraImage image) {
     }
     throw Exception('Image format not supported');
   } catch (e) {
-    print(e);
+    print("ERROR:" + e.toString());
   }
-  return null;
+  throw Exception('Image format not supported');
 }
 
 imglib.Image _convertBGRA8888(CameraImage image) {
